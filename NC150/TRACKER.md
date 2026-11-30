@@ -181,7 +181,7 @@ NC150/01_Arrays_and_Hashing/TwoSum_1.ts
 | P1 | `CombinationSumII_40` | [Combination Sum II](https://leetcode.com/problems/combination-sum-ii/) | 🟨 Med | `medium/Combination Sum II.py`📝 | ☑ | ☐ | ☐ | ☑ |
 | P1 | `Permutations_46` | [Permutations](https://leetcode.com/problems/permutations/) | 🟨 Med | `RUSH/Permutations.js` | ☑ | ☐ | ☐ | ☑ |
 | — | `SubsetsII_90` | [Subsets II](https://leetcode.com/problems/subsets-ii/) | 🟨 Med | `medium/Subsets II.js`📝 | ☐ | ☐ | ☐ | ☐ |
-| — | `GenerateParentheses_22` | [Generate Parentheses](https://leetcode.com/problems/generate-parentheses/) | 🟨 Med | `medium/Generate_Parentheses.py` +1 | ☐ | ☐ | ☐ | ☐ |
+| — | `GenerateParentheses_22` | [Generate Parentheses](https://leetcode.com/problems/generate-parentheses/) | 🟨 Med | `medium/Generate_Parentheses.py` +1 | ☑ | ☐ | ☐ | ☐ |
 | **P0** | `WordSearch_79` | [Word Search](https://leetcode.com/problems/word-search/) | 🟨 Med | `medium/Word Search.py`📝 +2 | ☑ | ☐ | ☐ | ☐ |
 | P1 | `PalindromePartitioning_131` | [Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/) | 🟨 Med | — | ☑ | ☐ | ☐ | ☐ |
 | — | `LetterCombinationsOfAPhoneNumber_17` | [Letter Combinations of a Phone Number](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) | 🟨 Med | `medium/Letter Combinations of a Phone Number.py`📝 +2 | ☐ | ☐ | ☐ | ☐ |

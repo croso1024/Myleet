@@ -42,7 +42,7 @@ description: NC150 複習抽題。從 NC150/TRACKER.md 已完成的題目中，�
 **必須執行下列指令**，不可自行「腦內隨機」或手動判讀 TRACKER——Agent 的主觀隨機有明顯偏差，人工判讀 150 列表格也容易漏看。
 
 ```bash
-cd "$(git rev-parse --show-toplevel)" && N=3 FOCUS="" PRIO="" INCLUDE_REVIEWED=0 python3 - <<'PY'
+cd "$(git rev-parse --show-toplevel)" && N=3 FOCUS="" PRIO="" MIN_DAYS=0 INCLUDE_REVIEWED=0 python3 - <<'PY'
 import os, random, re, subprocess
 from datetime import date
 from pathlib import Path
@@ -52,6 +52,7 @@ review_dir = root / "review"
 n = int(os.environ.get("N") or 3)
 focus = [s.strip().lower() for s in os.environ.get("FOCUS", "").split(",") if s.strip()]
 prio_filter = {s.strip() for s in os.environ.get("PRIO", "").split(",") if s.strip()}
+min_days = int(os.environ.get("MIN_DAYS") or 0)
 include_reviewed = os.environ.get("INCLUDE_REVIEWED") == "1"
 
 PRIORITY_WEIGHT = {"P0": 3.0, "P1": 2.0, "—": 1.0}
@@ -86,6 +87,8 @@ for line in (root / "TRACKER.md").read_text(encoding="utf-8").splitlines():
     if focus and not any(f in category.lower() for f in focus):
         continue
     days = (date.today() - last_touched(source)).days if source else 0
+    if days < min_days:
+        continue
     weight = PRIORITY_WEIGHT[priority] * (1 + days / STALENESS_STEP_DAYS)
     pool.append({"stem": stem, "title": title, "difficulty": difficulty,
                  "category": category, "weight": weight, "has_source": bool(source)})
@@ -115,6 +118,7 @@ PY
 | `N` | `3` | 抽幾題，例如「今天抽 2 題」 |
 | `FOCUS` | 空 | 限定分類，比對**原始檔所在資料夾名稱**（不分大小寫的子字串，逗號分隔），例如 `Trees`、`Graphs`、`DP`、`Linked`。資料夾名稱見 `ls NC150` |
 | `PRIO` | 空 | 限定優先度，例如 `P0` 或 `P0,P1`（「高頻題」通常指 `P0,P1`） |
+| `MIN_DAYS` | `0` | 只抽原始檔 git 最後修改日距今至少 N 天的題。使用者說「從比較早寫的開始」「先抽很久沒碰的」時設為 `60`；候選池不足所需題數時，告知使用者並詢問是否降低門檻 |
 | `INCLUDE_REVIEWED` | `0` | 設為 `1` 則已複習的題也進候選池。**僅限重練模式使用** |
 
 抽題規則（已寫在指令中）：同一次抽題盡量不同分類，不夠時才允許重複；權重 = 優先度（P0 > P1 > —）× 生疏程度（原始檔 git 最後修改日距今越久越高）。
