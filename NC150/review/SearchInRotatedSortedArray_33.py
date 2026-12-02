@@ -28,7 +28,69 @@
 
     思路 :
 
+    一眼看得出是 binary Search , 但重點是這裡有旋轉過. 已知尚未旋轉前是由低到高. 
+    旋轉一次之後必然是以下形狀. 這一題的關鍵應該在怎樣縮小解空間,才能做到O(logN)
+      - 
+     -
+    -
+         -
+        -
+
+
+    left , right 雙指標的位置能告訴我們現在在哪一段!? 
+    -> 左低右高 , 當前區段是標準的 Binary Search 了.
+    -> 左高右低 , 中間必然有斷點. , mid 可能高於左 , 也可能低於右.
+
+    時間複雜度 O(logN) , 空間O(1)
+
+
     複雜度 : Time O(?) / Space O(?)
 
-    複習評語 :
+    複習評語 : 這一題的大致框架很直覺就解出來了,是後續的Edge Case , 也就是中間有斷點的情況下, mid/target潛在有六種情況的後兩種, 以及全部沒走到時可能就是 -1 這件事.
+    再來就是對於等號的細節處理. 這題大概就在考這部分
 """
+
+from typing import List 
+
+class Solution:
+    def search(self, nums: List[int], target: int) -> int:
+
+        left , right = 0 , len(nums) - 1 
+
+        while left <= right :  
+
+            mid = left + (right-left)//2  
+            v_left = nums[left]
+            v_right = nums[right]
+            v_mid = nums[mid] 
+
+            if v_mid == target : return mid 
+
+            # 標準的 BS 
+            if v_left < v_right : 
+
+                if v_mid > target : 
+                    right = mid - 1 
+                else : 
+                    left = mid + 1 
+            
+            # 中間出現了斷點. 
+            else : 
+
+                if v_mid > target >= v_left : 
+                    right = mid - 1 
+                elif target > v_mid >= v_left : 
+                    left = mid + 1 
+                elif target < v_mid <= v_right : 
+                    right = mid - 1 
+                elif v_mid < target <= v_right : 
+                    left = mid + 1 
+
+                elif v_mid >= v_left >= v_right >= target : 
+                    left = mid + 1 
+                elif target >= v_left >= v_right >= v_mid : 
+                    right = mid - 1 
+                else : 
+                    return -1 
+
+        return -1 
