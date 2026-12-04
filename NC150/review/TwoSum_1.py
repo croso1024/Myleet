@@ -14,8 +14,29 @@
     只會有一個有效答案
 
     思路 :
+    Leet Code 第一題 , 已知同一個元素不能用兩次,但沒說陣列裡面沒有重複出現的數字. 
+    只會有一個有效答案表示數字不重複!? 
+    [1,4,4] 要湊 8 
+
+    走邊建立 Hashmap 邊查詢的方案 , 時間與空間剛好都是 O(N) 
 
     複雜度 : Time O(?) / Space O(?)
 
     複習評語 :
 """
+
+class Solution:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+
+        hashmap = dict() 
+
+        for i in range(len(nums)) : 
+
+            num = nums[i] 
+
+            if target - num in hashmap : return [i , hashmap[target - num]]
+
+            hashmap[num] = i 
+        
+        return -1
+        
