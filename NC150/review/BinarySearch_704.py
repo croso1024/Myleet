@@ -18,9 +18,27 @@
     nums 中所有整數皆相異
     nums 為升序排列
 
-    思路 :
+    思路 : 標準BS題型, 秒殺
 
     複雜度 : Time O(?) / Space O(?)
 
-    複習評語 :
+    複習評語 : 就是標準題型,沒什麼好說的
 """
+class Solution:
+    def search(self, nums: list[int], target: int) -> int:
+        
+        left , right = 0 , len(nums) - 1 
+
+        while left <= right : 
+
+            mid = left + (right-left) //2 
+
+            mid_value = nums[mid] 
+
+            if mid_value == target : return mid 
+            elif mid_value > target : 
+                right = mid - 1 
+            else : 
+                left = mid + 1 
+        
+        return -1 
