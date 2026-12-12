@@ -32,7 +32,64 @@
 
     思路 :
 
-    複雜度 : Time O(?) / Space O(?)
+    這一題我的直覺想法會是做 Sorting , 基於 ( position , speed ) 來排序並倒序
+    這樣最接近終點的車先開始算 , 
+    如果某台車距離終點的速度大於前一台車(或Fleet) , 就要跟他們合併. 繼續算下一組.
+    如果慢於 , 則他自己就是新的 Fleet 的頭. 
+    這樣子時間複雜度為 O(NlogN) , 空間複雜度則是 O(N) 
+
 
     複習評語 :
 """
+
+from math import ceil 
+from typing import List , Dict
+class Solution:
+    def carFleet(self, target: int, position: List[int], speed: List[int]) -> int:
+        
+        size = len(position)
+        # 開銷 O(NlogN) 時間 + O(N) 空間
+        cars = sorted(
+            [ (position[i] , speed[i]) for i in range(size) ],
+            reverse=True 
+          )
+        # Car fleets 
+        fleets = 1
+        cur_arrival_time = None 
+
+        for i in range(  size): 
+            
+            cur_posision = cars[i][0] 
+            cur_speed = cars[i][1] 
+            distance = target - cur_posision 
+            
+            if cur_arrival_time is None : 
+                
+                cur_arrival_time = distance / cur_speed
+                continue 
+                
+            # 比較一下當前這台車能不能追上 Fleet 
+            else : 
+                
+                arrival_time = distance / cur_speed
+
+                # 如果這台車抵達需要的時間小於等於當前 Group 表示會追上 
+                # 那就是併組 , 這台車跟隨前面大團.
+                if arrival_time <= cur_arrival_time : 
+                    pass 
+                
+                # 如果當前車要更久 , 那前一團就可以出去. 
+                # 這台車會成為新的一團
+                else :
+                    fleets += 1 
+                    cur_arrival_time = arrival_time 
+
+        return fleets
+
+
+s = Solution() 
+r  = s.carFleet(
+    target = 10 , 
+    position=[8,3,7,4,6,5] , speed=[4,4,4,4,4,4]
+)
+print(r)
