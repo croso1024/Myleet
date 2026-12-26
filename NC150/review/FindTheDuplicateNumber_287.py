@@ -55,7 +55,6 @@ class Solution:
         
         # 一旦遇到了,就重置一個,開始和慢指標都一次一步.
         probe = 0
-        print(f"Find at {probe} / Slow : {slow}")
         
         while probe != slow : 
             slow = nums[slow]
