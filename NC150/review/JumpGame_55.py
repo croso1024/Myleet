@@ -16,8 +16,29 @@
     0 <= nums[i] <= 10^5
 
     思路 :
+    Trivial , 在走的過程中逐步擴展當前最大可走的格子即可.
+    時間複雜度 O(N) , 空間 O(1)
 
-    複雜度 : Time O(?) / Space O(?)
+
 
     複習評語 :
 """
+
+class Solution:
+    def canJump(self, nums: list[int]) -> bool:
+        size = len(nums) 
+        reachable = 0 
+        index = 0 
+
+        while index <= reachable : 
+
+            if reachable >= size - 1 : return True 
+
+            reachable = max(reachable , index + nums[index])
+            index += 1 
+
+        return True if reachable >= size - 1 else False 
+
+
+
+        
