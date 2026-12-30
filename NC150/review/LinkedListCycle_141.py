@@ -18,8 +18,33 @@
     題目保證 pos 若不是 -1,則 tail.next 會指回該 index 的節點
 
     思路 :
-
-    複雜度 : Time O(?) / Space O(?)
-
+    偵測某個 Linked list 是否包含迴圈. 
+    走快慢指標的方案處理. 
+    時間複雜度為 O(N) , 空間為 O(1)
     複習評語 :
 """
+# Definition for singly-linked list.
+
+from typing import Optional
+class ListNode:
+    def __init__(self, x):
+        self.val = x
+        self.next = None
+
+class Solution:
+
+    def hasCycle(self, head: Optional[ListNode]) -> bool:
+
+        slow , fast = head , head 
+
+        while fast.next is not None and fast.next.next is not None  : 
+            
+            slow = slow.next 
+            fast = fast.next.next 
+
+            if slow == fast : return True 
+
+        # 如果 fast 還走的到,就能繼續走.走不到代表沒有cycle
+        return False 
+
+        
